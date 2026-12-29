@@ -1,0 +1,102 @@
+Not Found: /requests/2/start-repair/
+Not Found: /requests/1/deliver/
+Forbidden (Permission denied): /alerts/
+Traceback (most recent call last):
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\service\decorators.py", line 27, in wrapper
+    raise PermissionDenied(
+        "You are not authorized for this action."
+    )
+django.core.exceptions.PermissionDenied: You are not authorized for this action.
+18 objects imported automatically (use -v 2 for details).
+
+
+==================================================
+Test ID: TC01
+Expected: CREATED
+Actual: HTTP 302, status=CREATED
+Result: PASS
+
+==================================================
+Test ID: TC02
+Expected: 404, status unchanged
+Actual: HTTP 404, status=AWAITING_APPROVAL
+Result: PASS
+
+==================================================
+Test ID: TC03
+Expected: ASSIGNED
+Actual: status=ASSIGNED, technician=1
+Result: PASS
+
+==================================================
+Test ID: TC04
+Expected: IN_REPAIR
+Actual: HTTP 302, status=IN_REPAIR
+Result: PASS
+
+==================================================
+Test ID: TC05
+Expected: CLOSED_REJECTED
+Actual: status=CLOSED_REJECTED, decision=REJECTED
+Result: PASS
+
+==================================================
+Test ID: TC06
+Expected: 404, status unchanged
+Actual: HTTP 404, status=IN_REPAIR
+Result: PASS
+
+==================================================
+Test ID: TC07
+Expected: 47h: no alert
+Actual: Age=47 hours, alert=False
+Result: PASS
+
+==================================================
+Test ID: TC08
+Expected: 48h: alert
+Actual: Age=48 hours, alert=True
+Result: PASS
+
+==================================================
+Test ID: TC09
+Expected: 49h: alert
+Actual: Age=49 hours, alert=True
+Result: PASS
+
+==================================================
+Test ID: TC10
+Expected: Accepted alert removed
+Actual: Before=[2, 5], After=[5], Decision=ACCEPTED
+Result: PASS
+
+==================================================
+Test ID: TC11
+Expected: Rejected alert removed
+Actual: Before=[2, 5], After=[5], Decision=REJECTED
+Result: PASS
+
+==================================================
+Test ID: TC12
+Expected: Zero alerts
+Actual: HTTP 200, count=0
+Result: PASS
+
+==================================================
+Test ID: TC13
+Expected: HTTP 403
+Actual: HTTP 403
+Result: PASS
+
+==================================================
+FINAL TEST SUMMARY
+Total: 13
+PASS: 13
+FAIL: 0
+BLOCKED: 0

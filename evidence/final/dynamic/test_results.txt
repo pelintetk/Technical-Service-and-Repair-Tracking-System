@@ -1,0 +1,111 @@
+Not Found: /requests/2/start-repair/
+Not Found: /quotations/2/decide/
+Not Found: /requests/2/start-repair/
+Not Found: /quotations/2/decide/
+Not Found: /requests/1/deliver/
+Not Found: /quotations/2/decide/
+Not Found: /quotations/2/decide/
+Forbidden (Permission denied): /alerts/
+Traceback (most recent call last):
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\.venv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\pelin\Documents\Technical-Service-and-Repair-Tracking-System\service\decorators.py", line 27, in wrapper
+    raise PermissionDenied(
+        "You are not authorized for this action."
+    )
+django.core.exceptions.PermissionDenied: You are not authorized for this action.
+18 objects imported automatically (use -v 2 for details).
+
+
+==================================================
+Test ID: TC01
+Expected: CREATED
+Actual: HTTP 302, status=CREATED
+Result: PASS
+
+==================================================
+Test ID: TC02
+Expected: 404, status unchanged
+Actual: HTTP 404, status=AWAITING_APPROVAL
+Result: PASS
+
+==================================================
+Test ID: TC03
+Expected: ASSIGNED
+Actual: status=ASSIGNED, technician=1
+Result: PASS
+
+==================================================
+Test ID: TC04
+Expected: IN_REPAIR
+Actual: HTTP 404, status=AWAITING_APPROVAL
+Failure: HTTP 404, status=AWAITING_APPROVAL
+Result: FAIL
+
+==================================================
+Test ID: TC05
+Expected: CLOSED_REJECTED
+Actual: status=AWAITING_APPROVAL, decision=PENDING
+Failure: status=AWAITING_APPROVAL, decision=PENDING
+Result: FAIL
+
+==================================================
+Test ID: TC06
+Expected: 404, status unchanged
+Actual: HTTP 404, status=IN_REPAIR
+Result: PASS
+
+==================================================
+Test ID: TC07
+Expected: 47h: no alert
+Actual: Age=47 hours, alert=False
+Result: PASS
+
+==================================================
+Test ID: TC08
+Expected: 48h: alert
+Actual: Age=48 hours, alert=True
+Result: PASS
+
+==================================================
+Test ID: TC09
+Expected: 49h: alert
+Actual: Age=49 hours, alert=True
+Result: PASS
+
+==================================================
+Test ID: TC10
+Expected: Accepted alert removed
+Actual: Before=[2, 5], After=[2, 5], Decision=PENDING
+Failure: Before=[2, 5], After=[2, 5], Decision=PENDING
+Result: FAIL
+
+==================================================
+Test ID: TC11
+Expected: Rejected alert removed
+Actual: Before=[2, 5], After=[2, 5], Decision=PENDING
+Failure: Before=[2, 5], After=[2, 5], Decision=PENDING
+Result: FAIL
+
+==================================================
+Test ID: TC12
+Expected: Zero alerts
+Actual: HTTP 200, count=0
+Result: PASS
+
+==================================================
+Test ID: TC13
+Expected: HTTP 403
+Actual: HTTP 403
+Result: PASS
+
+==================================================
+FINAL TEST SUMMARY
+Total: 13
+PASS: 9
+FAIL: 4
+BLOCKED: 0
