@@ -3,7 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 
 from .models import UserProfile , Technicians
-
+from datetime import timedelta
+from django.utils import timezone
 
 @login_required
 def dashboard(request):
@@ -511,5 +512,29 @@ def reports(request):
             'selected_technician': selected_technician,
             'open_requests': open_requests,
             'pending_quotations': pending_quotations
+        }
+    )
+@role_required('OFFICER')
+def quotation_alerts(request):
+
+    cutoff = (
+        timezone.now() - timedelta(hours=48)
+    ).strftime('%Y-%m-%d %H:%M:%S')
+
+    alerts = Quotations.objects.filter(
+        decision='PENDING',
+        request__status='AWAITING_APPROVAL',
+        created_at__lte=cutoff
+    ).select_related(
+        'request',
+        'request__customer'
+    ).order_by('created_at')
+
+    return render(
+        request,
+        'service/quotation_alerts.html',
+        {
+            'alerts': alerts,
+            'alert_count': alerts.count()
         }
     )

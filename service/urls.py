@@ -92,4 +92,9 @@ urlpatterns = [
         views.reports,
         name='reports'
     ),
+    path(
+        'alerts/',
+        views.quotation_alerts,
+        name='quotation_alerts'
+    ),
 ]

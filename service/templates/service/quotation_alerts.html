@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quotation Alerts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2>Overdue Quotation Alerts</h2>
+
+    <p class="text-muted">
+        Quotations awaiting customer approval
+        for 48 hours or longer.
+    </p>
+
+    {% if alerts %}
+
+        <div class="alert alert-warning">
+            <strong>Warning!</strong>
+            {{ alert_count }} overdue quotation(s) found.
+        </div>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Quotation ID</th>
+                    <th>Request ID</th>
+                    <th>Device</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Created At (UTC)</th>
+                    <th>Alert</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for quotation in alerts %}
+                <tr>
+                    <td>{{ quotation.quotation_id }}</td>
+                    <td>{{ quotation.request.request_id }}</td>
+                    <td>{{ quotation.request.device_name }}</td>
+                    <td>{{ quotation.request.customer.full_name }}</td>
+                    <td>{{ quotation.amount }}</td>
+                    <td>{{ quotation.created_at }}</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            OVERDUE
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <div class="alert alert-success">
+            No overdue quotations found.
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'quotation_alerts' %}"
+       class="btn btn-primary">
+        Refresh Alerts
+    </a>
+
+    <a href="{% url 'dashboard' %}"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</div>
+
+</body>
+</html>
