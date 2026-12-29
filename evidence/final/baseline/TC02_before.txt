@@ -1,0 +1,9 @@
+Not Found: /requests/2/start-repair/
+18 objects imported automatically (use -v 2 for details).
+
+Test ID: TC02
+Before: AWAITING_APPROVAL
+Quotation: PENDING
+HTTP Status: 404
+After: AWAITING_APPROVAL
+Result: PASS
